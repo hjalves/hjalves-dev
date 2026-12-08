@@ -7,7 +7,7 @@ The site is built with [Hugo](https://gohugo.io/) and uses a customised copy of 
 ## Requirements
 
 - [Hugo Extended](https://gohugo.io/installation/) `0.165.0` or later
-- [Dart Sass](https://sass-lang.com/install/) (the theme's stylesheets need it; on Arch: `pacman -S dart-sass`)
+- [Dart Sass](https://sass-lang.com/install/) (the theme's stylesheets need it; on macOS: `brew install dart-sass`; on Arch: `pacman -S dart-sass`)
 - Git
 
 The deployed site uses Hugo `0.165.0` and Dart Sass `1.108.2`, as configured in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
@@ -28,6 +28,8 @@ hugo server -D
 ```
 
 Open the local URL printed by Hugo, usually `http://localhost:1313/`. The `-D` flag includes draft content.
+
+If Hugo fails with `Dart Sass not found`, Dart Sass is missing or not on your `PATH`. Install it as described in [Requirements](#requirements), check it with `sass --version`, and run `hugo server -D` again.
 
 ## Writing content
 

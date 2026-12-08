@@ -1,0 +1,167 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+
+media:
+  name: images
+  label: Images
+  input: static/images
+  output: /images
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    # Keep front matter keys not described below (author, type, layout, mathjax, ...).
+    merge: true
+
+content:
+  - name: posts
+    label: Posts
+    icon: News01
+    type: collection
+    path: content/posts
+    filename: '/{year}/{month}/{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, description, tags, categories]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssxxx"
+      - name: description
+        label: Description
+        type: text
+        description: Shown in post listings and used as the meta description.
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: images
+        label: Social images
+        type: image
+        description: The first image is used for Open Graph / Twitter cards.
+        options:
+          multiple: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    icon: Rocket01
+    type: collection
+    path: content/projects
+    filename: '{primary}.md'
+    view:
+      fields: [icon, title, weight, date]
+      primary: title
+      sort: [weight, date, title]
+      default:
+        sort: weight
+        order: asc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: description
+        label: Description
+        type: text
+      - name: icon
+        label: Icon
+        type: string
+        description: An emoji shown beside the title, e.g. 🎮
+      - name: weight
+        label: Order
+        type: number
+        description: Lower numbers come first on the home page.
+      - name: link
+        label: Website
+        type: string
+        pattern: '^https?://.+$'
+      - name: repo
+        label: Repository
+        type: string
+        pattern: '^https?://.+$'
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        icon: Home01
+        type: file
+        path: content/_index.md
+        fields:
+          - name: body
+            label: Intro
+            type: rich-text
+
+      - name: about
+        label: About
+        icon: UserCircle
+        type: file
+        path: content/about.md
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: description
+            label: Description
+            type: text
+          - name: body
+            label: Body
+            type: rich-text
+
+      - name: articles
+        label: Articles
+        icon: Archive
+        type: file
+        path: content/articles.md
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle
+            type: string
+          - name: description
+            label: Description
+            type: text

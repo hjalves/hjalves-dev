@@ -1,10 +1,10 @@
 ---
 title: "Open IPMA"
 date: 2026-12-08T15:07:27Z
-draft: true
+description: "Open IPMA: a fast, clean weather app for Portugal"
 ---
 
-# Open IPMA: a fast, clean weather app for Portugal
+## A fast, clean weather app for Portugal
 
 In Portugal the go-to source for the weather is [IPMA](https://www.ipma.pt/), the national weather service. Their official app, though, kept annoying me. It was slow, and often buggy.
 

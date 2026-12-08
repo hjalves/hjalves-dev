@@ -1,8 +1,21 @@
+{{- /*
+  A title that is only a number sets the displayed width in pixels:
+    ![Alt text](image.png "320")
+  Any other title is used as the image's title attribute as usual.
+*/ -}}
+{{- $title := .Title -}}
+{{- $width := 0 -}}
+{{- if findRE `^\s*[0-9]+\s*$` $title -}}
+  {{- $width = int (trim $title " ") -}}
+  {{- $title = "" -}}
+{{- end -}}
+
 {{- if strings.HasPrefix .Destination "http" -}}
-  <img loading="lazy" 
-    src="{{ .Destination | safeURL }}" 
-    alt="{{ .Text }}" 
-    {{ with .Title}} title="{{ . }}"{{ end }} />
+  <img loading="lazy"
+    src="{{ .Destination | safeURL }}"
+    alt="{{ .Text }}"
+    {{ with $title }} title="{{ . }}"{{ end }}
+    {{ with $width }} width="{{ . }}"{{ end }} />
 {{- else -}}
   {{- $image := .Page.Resources.GetMatch (printf "%s" (.Destination | safeURL)) -}}
   {{- $permalink := "" -}}
@@ -14,10 +27,17 @@
   {{- $permalink = (printf "/%s" (.Destination | safeURL)) -}}
   {{- end -}}
 
-  <img loading="lazy" 
-    src="{{ $permalink }}" 
-    alt="{{ .Text }}" 
-    {{ with .Title}} title="{{ . }}"{{ end }} 
-    width={{ $image.Width }} 
-    height="{{ $image.Height }}"  />
+  {{- $w := $image.Width -}}
+  {{- $h := $image.Height -}}
+  {{- if $width -}}
+    {{- $h = int (math.Round (div (mul (float $h) $width) $w)) -}}
+    {{- $w = $width -}}
+  {{- end -}}
+
+  <img loading="lazy"
+    src="{{ $permalink }}"
+    alt="{{ .Text }}"
+    {{ with $title }} title="{{ . }}"{{ end }}
+    width="{{ $w }}"
+    height="{{ $h }}"  />
 {{- end -}}
